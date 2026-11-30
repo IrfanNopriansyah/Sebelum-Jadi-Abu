@@ -14,27 +14,19 @@ public class Scene02 : MonoBehaviour
     [SerializeField] GameObject nextButton;
     [SerializeField] int eventPos = 0;
     [SerializeField] GameObject charName;
-<<<<<<< Updated upstream
-=======
     [SerializeField] GameObject raka;
     [SerializeField] GameObject wahyu;
     [SerializeField] ForestInspectionManager inspectionManager;
->>>>>>> Stashed changes
 
     void Update()
     {
         textLength = TextCreator.charCount;
     }
     void Start(){
-<<<<<<< Updated upstream
-        textBox.SetActive(false);
-        nextButton.SetActive(false);
-=======
         if (textBox != null) textBox.SetActive(false);
         if (nextButton != null) nextButton.SetActive(false);
         if (raka != null) raka.SetActive(false);
         if (wahyu != null) wahyu.SetActive(false);
->>>>>>> Stashed changes
         StartCoroutine(EventStarter());
     }
 
@@ -60,10 +52,7 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-<<<<<<< Updated upstream
-=======
         if (raka != null) raka.SetActive(true);
->>>>>>> Stashed changes
         yield return new WaitForSeconds(0.5f);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Hutan ini masih sangat lebat dan segar. Udara di sini jauh berbeda dengan kota. Rasanya sayang sekali kalau semua pohon besar ini harus rata dengan tanah...";
