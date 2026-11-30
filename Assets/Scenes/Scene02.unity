@@ -237,6 +237,9 @@ MonoBehaviour:
   nextButton: {fileID: 909038377}
   eventPos: 0
   charName: {fileID: 1026468096}
+  raka: {fileID: 0}
+  wahyu: {fileID: 0}
+  inspectionManager: {fileID: 697982611}
 --- !u!114 &661362877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,20 +310,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 697982610}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d01185ebb0764bf49ab3d78c87e0d925, type: 3}
+  m_Script: {fileID: 11500000, guid: 7b4e9c2a1d8f4a6b9e3c5f1a2d4e6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainTextObject: {fileID: 0}
-  fadeIn: {fileID: 0}
-  textToSpeak: 
-  currentTextLength: 0
-  textLength: 0
-  textBox: {fileID: 0}
-  nextButton: {fileID: 0}
-  acceptButton: {fileID: 0}
-  rejectButton: {fileID: 0}
-  eventPos: 0
-  charName: {fileID: 0}
+  targetCanvas: {fileID: 2009668492}
+  backgroundTransform: {fileID: 1342903310}
+  buttonSprite: {fileID: 21300000, guid: bdd2140be0cd6a4418afa7c788567aa3, type: 3}
+  minimumItemsToUnlockQuiz: 5
+  inspectableItems: []
+  quizQuestions: []
 --- !u!4 &697982612
 Transform:
   m_ObjectHideFlags: 0
@@ -1328,12 +1326,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96

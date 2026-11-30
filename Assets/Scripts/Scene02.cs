@@ -14,14 +14,27 @@ public class Scene02 : MonoBehaviour
     [SerializeField] GameObject nextButton;
     [SerializeField] int eventPos = 0;
     [SerializeField] GameObject charName;
+<<<<<<< Updated upstream
+=======
+    [SerializeField] GameObject raka;
+    [SerializeField] GameObject wahyu;
+    [SerializeField] ForestInspectionManager inspectionManager;
+>>>>>>> Stashed changes
 
     void Update()
     {
         textLength = TextCreator.charCount;
     }
     void Start(){
+<<<<<<< Updated upstream
         textBox.SetActive(false);
         nextButton.SetActive(false);
+=======
+        if (textBox != null) textBox.SetActive(false);
+        if (nextButton != null) nextButton.SetActive(false);
+        if (raka != null) raka.SetActive(false);
+        if (wahyu != null) wahyu.SetActive(false);
+>>>>>>> Stashed changes
         StartCoroutine(EventStarter());
     }
 
@@ -47,6 +60,10 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+<<<<<<< Updated upstream
+=======
+        if (raka != null) raka.SetActive(true);
+>>>>>>> Stashed changes
         yield return new WaitForSeconds(0.5f);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Hutan ini masih sangat lebat dan segar. Udara di sini jauh berbeda dengan kota. Rasanya sayang sekali kalau semua pohon besar ini harus rata dengan tanah...";
@@ -55,7 +72,7 @@ public class Scene02 : MonoBehaviour
         TextCreator.runTextPrint = true;
         yield return new WaitForSeconds(0.05f);
         yield return new WaitForSeconds(1);
-        yield return new WaitUntil(() => textLength == currentTextLength);
+        yield return new WaitUntil(() => textLength >= currentTextLength);
         yield return new WaitForSeconds(0.05f);
         nextButton.SetActive(true);
         eventPos = 2;  
@@ -72,10 +89,10 @@ public class Scene02 : MonoBehaviour
         TextCreator.runTextPrint = true;
         yield return new WaitForSeconds(0.05f);
         yield return new WaitForSeconds(1);
-        yield return new WaitUntil(() => textLength == currentTextLength);
+        yield return new WaitUntil(() => textLength >= currentTextLength);
         yield return new WaitForSeconds(0.05f);
         nextButton.SetActive(true);
-        eventPos = -1;  
+        eventPos = 3;  
     }
 
     public void NextButton()
@@ -88,9 +105,38 @@ public class Scene02 : MonoBehaviour
         {
             StartCoroutine(EventTwo());
         }
+        else if (eventPos == 3)
+        {
+            StartForestInspectionMiniGame();
+        }
         else if (eventPos == -1)
         {
             SceneManager.LoadScene("Scene03");
         }
+    }
+
+    private void StartForestInspectionMiniGame()
+    {
+        if (textBox != null) textBox.SetActive(false);
+        if (nextButton != null) nextButton.SetActive(false);
+        if (raka != null) raka.SetActive(false);
+
+        if (inspectionManager == null)
+        {
+            inspectionManager = FindObjectOfType<ForestInspectionManager>();
+        }
+
+        if (inspectionManager == null)
+        {
+            inspectionManager = gameObject.AddComponent<ForestInspectionManager>();
+        }
+
+        inspectionManager.StartInspection(OnInspectionAndQuizCompleted);
+    }
+
+    private void OnInspectionAndQuizCompleted()
+    {
+        eventPos = -1;
+        SceneManager.LoadScene("Scene03");
     }
 }
