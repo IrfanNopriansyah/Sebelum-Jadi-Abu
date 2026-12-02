@@ -16,24 +16,42 @@ public class Scene04 : MonoBehaviour
     [SerializeField] GameObject optionBButton;
     [SerializeField] int eventPos = 0;
     [SerializeField] GameObject charName;
+    [SerializeField] GameObject raka;
 
     void Update()
     {
         textLength = TextCreator.charCount;
     }
     void Start(){
+        ResolveCharacterObjects();
         textBox.SetActive(false);
         nextButton.SetActive(false);
         optionAButton.SetActive(false);
         optionBButton.SetActive(false);
+        ShowSpeaker("");
         StartCoroutine(EventStarter());
+    }
+
+    private void ResolveCharacterObjects()
+    {
+        if (textBox == null) return;
+        if (raka == null)
+        {
+            Transform t = textBox.transform.Find("Raka");
+            if (t != null) raka = t.gameObject;
+        }
+    }
+
+    private void ShowSpeaker(string speaker)
+    {
+        if (raka != null) raka.SetActive(speaker == "Raka");
     }
 
     IEnumerator EventStarter(){
         fadeIn.SetActive(true);
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
-        //char
+        ShowSpeaker("Narator");
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Jam menunjukkan pukul 11 malam. Dikantor, terlihat Raka masih sibuk menyelesaikan laporan proyek ekspansi lahan perkebunan sawit di sektor timur. Ia terlihat lelah, namun tetap fokus pada pekerjaannya.";
@@ -51,6 +69,7 @@ public class Scene04 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Akhirnya laporan selesai. Tinggal diletakkan di meja Pak Wahyu, lalu aku bisa pulang.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -68,6 +87,7 @@ public class Scene04 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Narator");
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Raka menuju ke ruangan Pak Wahyu. Disana Ia melihat sebuah berkas.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -87,6 +107,7 @@ public class Scene04 : MonoBehaviour
         optionBButton.SetActive(false);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Ini... bukan pembukaan lahan biasa. Mereka sudah menyiapkan ratusan liter bahan bakar untuk membakar seluruh kawasan hutan besok pagi!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -104,6 +125,7 @@ public class Scene04 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Apa yang harus aku lakukan?";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -121,6 +143,7 @@ public class Scene04 : MonoBehaviour
     {
         nextButton.SetActive(false);
         textBox.SetActive(false);
+        ShowSpeaker("");
         yield return new WaitForSeconds(1);
         optionAButton.SetActive(true);
         optionBButton.SetActive(true);
@@ -130,6 +153,7 @@ public class Scene04 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Sebaiknya jangan cari masalah, Raka. Itu urusan petinggi perusahaan. Kalau aku ikut campur, keluargaku yang jadi taruhannya.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -149,6 +173,7 @@ public class Scene04 : MonoBehaviour
         optionBButton.SetActive(false); 
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Ini kejahatan lingkungan. Kalau terjadi kebakaran besar, ribuan orang akan menderita. Aku harus simpan buktinya!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -168,6 +193,7 @@ public class Scene04 : MonoBehaviour
         optionBButton.SetActive(false); 
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Narator");
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Raka lalu bergegas meninggalkan ruangan.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

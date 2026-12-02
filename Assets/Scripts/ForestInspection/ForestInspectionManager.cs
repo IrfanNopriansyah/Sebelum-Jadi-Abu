@@ -71,6 +71,7 @@ public class ForestInspectionManager : MonoBehaviour
         _ui.SummaryModal.SetActive(false);
 
         UpdateHud();
+        GameCursorManager.SetInspectionMode(true);
     }
 
     private void ResolveSceneReferences()
@@ -123,6 +124,7 @@ public class ForestInspectionManager : MonoBehaviour
         _ui.InfoImpactText.text = item.karhutlaImpact;
 
         _ui.InfoModal.SetActive(true);
+        GameCursorManager.SetInspectionMode(false);
     }
 
     private void CloseInfoModal()
@@ -136,6 +138,8 @@ public class ForestInspectionManager : MonoBehaviour
             _activeHotspot = null;
             UpdateHud();
         }
+
+        GameCursorManager.SetInspectionMode(true);
     }
 
     private void UpdateHud()
@@ -170,6 +174,7 @@ public class ForestInspectionManager : MonoBehaviour
         _ui.InfoModal.SetActive(false);
         _ui.SummaryModal.SetActive(false);
         _ui.QuizModal.SetActive(true);
+        GameCursorManager.SetInspectionMode(false);
 
         ShowQuestion(_currentQuestionIndex);
     }
@@ -313,10 +318,13 @@ public class ForestInspectionManager : MonoBehaviour
         _ui.SummaryModal.SetActive(false);
         _ui.HudPanel.SetActive(true);
         UpdateHud();
+        GameCursorManager.SetInspectionMode(true);
     }
 
     private void FinishMiniGame()
     {
+        GameCursorManager.SetInspectionMode(false);
+
         if (_ui != null)
         {
             _ui.HotspotRoot.SetActive(false);
@@ -327,6 +335,11 @@ public class ForestInspectionManager : MonoBehaviour
         }
 
         _onCompleted?.Invoke();
+    }
+
+    private void OnDisable()
+    {
+        GameCursorManager.SetInspectionMode(false);
     }
 
     private void EnsureDefaultContent()

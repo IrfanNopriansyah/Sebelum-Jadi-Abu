@@ -17,25 +17,50 @@ public class Scene05 : MonoBehaviour
     [SerializeField] GameObject optionCButton;
     [SerializeField] int eventPos = 0;
     [SerializeField] GameObject charName;
+    [SerializeField] GameObject raka;
+    [SerializeField] GameObject wahyu;
 
     void Update()
     {
         textLength = TextCreator.charCount;
     }
     void Start(){
+        ResolveCharacterObjects();
         textBox.SetActive(false);
         nextButton.SetActive(false);
         optionAButton.SetActive(false);
         optionBButton.SetActive(false);
         optionCButton.SetActive(false);
+        ShowSpeaker("");
         StartCoroutine(EventStarter());
+    }
+
+    private void ResolveCharacterObjects()
+    {
+        if (textBox == null) return;
+        if (raka == null)
+        {
+            Transform t = textBox.transform.Find("Raka");
+            if (t != null) raka = t.gameObject;
+        }
+        if (wahyu == null)
+        {
+            Transform t = textBox.transform.Find("Pak_Wahyu");
+            if (t != null) wahyu = t.gameObject;
+        }
+    }
+
+    private void ShowSpeaker(string speaker)
+    {
+        if (raka != null) raka.SetActive(speaker == "Raka");
+        if (wahyu != null) wahyu.SetActive(speaker == "Pak Wahyu");
     }
 
     IEnumerator EventStarter(){
         fadeIn.SetActive(true);
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
-        //char
+        ShowSpeaker("Narator");
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Keesokan harinya, Raka ditugaskan memimpin langsung tim ekspansi menuju titik lokasi di dalam hutan.";
@@ -53,6 +78,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Narator");
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Di tengah rimbunnya pepohonan hutan, dua rekan kerja Raka menurunkan beberapa jerigen plastik berisi bensin/solar dari mobil pikap dan mulai membukanya di dekat tumpukan semak kering.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -70,6 +96,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Berhenti! Kalian bawa jerigen apa ini? Untuk apa bensin sebanyak ini di tengah hutan?";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -87,6 +114,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Rekan Kerja");
         charName.GetComponent<TMPro.TMP_Text>().text = "Rekan Kerja";
         textToSpeak = "Ini perintah langsung dari manajemen pusat, Ka. Lahan ini harus cepat dibersihkan pakai api biar target tanam bulan depan terkejar.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -104,6 +132,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Kalian gila?! Api di hutan kering seperti ini bisa merembet puluhan kilometer dan membakar habis semuanya! Hentikan sekarang juga!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -121,6 +150,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Narator");
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Tiba-tiba, ponsel Raka berdering";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -138,6 +168,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Pak Wahyu");
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Raka, saya dengar dari mandor lapangan kamu menahan pekerjaan tim di sana. Jangan bertindak bodoh. Ikuti instruksi perusahaan dan jangan menghambat proyek ekspansi ini!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -155,6 +186,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         textBox.SetActive(false);
+        ShowSpeaker("");
         yield return new WaitForSeconds(1);
         optionAButton.SetActive(true);
         optionBButton.SetActive(true); 
@@ -168,6 +200,7 @@ public class Scene05 : MonoBehaviour
         optionCButton.SetActive(false);  
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Saya tidak bisa melakukannya, Pak! Membakar hutan melanggar hukum dan akan menghancurkan lingkungan serta warga sekitar!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -187,6 +220,7 @@ public class Scene05 : MonoBehaviour
         optionCButton.SetActive(false); 
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Baik, Pak... Saya mengerti. Saya akan perintahkan tim untuk segera melaksanakannya.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -206,6 +240,7 @@ public class Scene05 : MonoBehaviour
         optionCButton.SetActive(false);  
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Pak, tolong beri kami waktu beberapa hari untuk membuka lahan dengan alat potong manual saja. Jangan pakai api, risikonya terlalu besar!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -223,6 +258,7 @@ IEnumerator EventEleven()
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Pak Wahyu");
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Tidak ada waktu untuk negosiasi, Raka! Kerjakan sekarang atau posisi kamu digantikan orang lain!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -239,6 +275,7 @@ IEnumerator EventEleven()
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Narator");
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
         textToSpeak = "Raka menutup telepon dengan napas memburu.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

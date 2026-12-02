@@ -23,17 +23,38 @@ public class Scene02 : MonoBehaviour
         textLength = TextCreator.charCount;
     }
     void Start(){
+        ResolveCharacterObjects();
         if (textBox != null) textBox.SetActive(false);
         if (nextButton != null) nextButton.SetActive(false);
-        if (raka != null) raka.SetActive(false);
-        if (wahyu != null) wahyu.SetActive(false);
+        ShowSpeaker("");
         StartCoroutine(EventStarter());
+    }
+
+    private void ResolveCharacterObjects()
+    {
+        if (textBox == null) return;
+        if (raka == null)
+        {
+            Transform t = textBox.transform.Find("Raka");
+            if (t != null) raka = t.gameObject;
+        }
+        if (wahyu == null)
+        {
+            Transform t = textBox.transform.Find("Pak_Wahyu");
+            if (t != null) wahyu = t.gameObject;
+        }
+    }
+
+    private void ShowSpeaker(string speaker)
+    {
+        if (raka != null) raka.SetActive(speaker == "Raka");
+        if (wahyu != null) wahyu.SetActive(speaker == "Pak Wahyu");
     }
 
     IEnumerator EventStarter(){
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
-        //char
+        ShowSpeaker("Narator");
         yield return new WaitForSeconds(0.5f);
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Narator";
@@ -52,7 +73,7 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        if (raka != null) raka.SetActive(true);
+        ShowSpeaker("Raka");
         yield return new WaitForSeconds(0.5f);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Hutan ini masih sangat lebat dan segar. Udara di sini jauh berbeda dengan kota. Rasanya sayang sekali kalau semua pohon besar ini harus rata dengan tanah...";
@@ -71,6 +92,7 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
+        ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Baiklah, saatnya memulai inspeksi.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

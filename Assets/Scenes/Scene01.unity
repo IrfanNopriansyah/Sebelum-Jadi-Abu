@@ -1004,6 +1004,7 @@ GameObject:
   - component: {fileID: 1111023365}
   - component: {fileID: 1111023364}
   - component: {fileID: 1111023363}
+  - component: {fileID: 1111023366}
   m_Layer: 5
   m_Name: Raka
   m_TagString: Untagged
@@ -1068,6 +1069,23 @@ RectTransform:
   m_AnchoredPosition: {x: 250, y: 300}
   m_SizeDelta: {x: 370, y: 900}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1111023366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111023362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9591269ad8a0640139757056b59f8ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normalSprite: {fileID: 21300000, guid: fea6d8a8a2de0b944a5d2dea1886ca85, type: 3}
+  talkSprite: {fileID: 21300000, guid: bbea5a3a1fb15480ca1e346dd3d7d791, type: 3}
+  talkToggleInterval: 0.12
+  talkBobAmplitude: 3.5
+  talkBobSpeed: 14
 --- !u!1 &1186701318
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,6 +1097,7 @@ GameObject:
   - component: {fileID: 1186701321}
   - component: {fileID: 1186701320}
   - component: {fileID: 1186701319}
+  - component: {fileID: 1186701322}
   m_Layer: 5
   m_Name: Pak_Wahyu
   m_TagString: Untagged
@@ -1143,6 +1162,23 @@ RectTransform:
   m_AnchoredPosition: {x: 250, y: 300}
   m_SizeDelta: {x: 370, y: 900}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1186701322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186701318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9591269ad8a0640139757056b59f8ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normalSprite: {fileID: 21300000, guid: c5117d242914ca94c8bde4236283a845, type: 3}
+  talkSprite: {fileID: 21300000, guid: 08d8ac610ce8f42728613a345cfb1894, type: 3}
+  talkToggleInterval: 0.12
+  talkBobAmplitude: 3.5
+  talkBobSpeed: 14
 --- !u!1 &1313642792
 GameObject:
   m_ObjectHideFlags: 0
