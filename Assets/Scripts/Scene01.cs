@@ -186,7 +186,7 @@ public class Scene01 : MonoBehaviour
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("Scene02");
+            SceneTransitionManager.LoadScene("Scene02");
         }
     }
 

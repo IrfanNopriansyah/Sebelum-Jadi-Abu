@@ -325,7 +325,7 @@ IEnumerator EventEleven()
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("Scene06");
+            SceneTransitionManager.LoadScene("Scene06");
         }
     }
 

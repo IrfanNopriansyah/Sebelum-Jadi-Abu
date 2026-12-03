@@ -91,7 +91,7 @@ public class EndingA : MonoBehaviour
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneTransitionManager.LoadScene("MainMenu");
         }
     }
 }

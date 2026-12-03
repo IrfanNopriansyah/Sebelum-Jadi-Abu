@@ -235,11 +235,11 @@ public class Scene07 : MonoBehaviour
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("EndingB");
+            SceneTransitionManager.LoadScene("EndingB");
         }
         else if (eventPos == -2)
         {
-            SceneManager.LoadScene("EndingC");
+            SceneTransitionManager.LoadScene("EndingC");
         }
     }
 

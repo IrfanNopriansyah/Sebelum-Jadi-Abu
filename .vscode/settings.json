@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Sebelum Menjadi Abu.sln"
+    "dotnet.defaultSolution": "Sebelum-Jadi-Abu.sln"
 }

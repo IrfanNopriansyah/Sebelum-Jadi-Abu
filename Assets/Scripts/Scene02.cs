@@ -122,7 +122,7 @@ public class Scene02 : MonoBehaviour
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("Scene03");
+            SceneTransitionManager.LoadScene("Scene03");
         }
     }
 
@@ -148,6 +148,6 @@ public class Scene02 : MonoBehaviour
     private void OnInspectionAndQuizCompleted()
     {
         eventPos = -1;
-        SceneManager.LoadScene("Scene03");
+        SceneTransitionManager.LoadScene("Scene03");
     }
 }

@@ -43,6 +43,6 @@ public class Opening : MonoBehaviour
 
     public void NextScene()
     {
-        SceneManager.LoadScene("Scene01");
+        SceneTransitionManager.LoadScene("Scene01");
     }
 }

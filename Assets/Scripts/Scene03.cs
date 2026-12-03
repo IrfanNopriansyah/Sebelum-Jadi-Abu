@@ -247,7 +247,7 @@ public class Scene03 : MonoBehaviour
         }
         else if (eventPos == -1)
         {
-            SceneManager.LoadScene("Scene04");
+            SceneTransitionManager.LoadScene("Scene04");
         }
     }
 
