@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
 {
     public void PlayGame()
     {
+        GameProgressManager.Instance.ResetAllProgress();
         SceneTransitionManager.LoadScene("Opening");
     }
 

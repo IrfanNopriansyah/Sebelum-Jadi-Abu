@@ -19,6 +19,7 @@ public class Scene05 : MonoBehaviour
     [SerializeField] GameObject charName;
     [SerializeField] GameObject raka;
     [SerializeField] GameObject wahyu;
+    private bool hasChosen;
 
     void Update()
     {
@@ -319,33 +320,48 @@ IEnumerator EventEleven()
         {
             StartCoroutine(EventSeven());
         }
+        else if (eventPos == 11)
+        {
+            StartCoroutine(EventEleven());
+        }
         else if (eventPos == 12)
         {
             StartCoroutine(EventTwelve());
         }
         else if (eventPos == -1)
         {
-            SceneTransitionManager.LoadScene("Scene06");
+            string nextScene = GameProgressManager.Instance.ShouldEnterReportingBranch()
+                ? "Scene06"
+                : "Scene07";
+            Debug.Log($"[Branching] KarmaScore={GameProgressManager.Instance.KarmaScore}, HasPhotoEvidence={GameProgressManager.Instance.HasPhotoEvidence} -> {nextScene}");
+            SceneTransitionManager.LoadScene(nextScene);
         }
+    }
+
+    private void ChooseOption(int karmaDelta, int nextEventPos, IEnumerator routine)
+    {
+        if (hasChosen) return;
+        hasChosen = true;
+        optionAButton.SetActive(false);
+        optionBButton.SetActive(false);
+        optionCButton.SetActive(false);
+        GameProgressManager.Instance.AddKarma(karmaDelta);
+        eventPos = nextEventPos;
+        StartCoroutine(routine);
+        textBox.SetActive(true);
     }
 
     public void OptionAButton()
     {
-        eventPos = 8;
-        StartCoroutine(EventEight());
-        textBox.SetActive(true);
+        ChooseOption(2, 8, EventEight());
     }
 
     public void OptionBButton()
     {
-        eventPos = 9;
-        StartCoroutine(EventNine());
-        textBox.SetActive(true);
+        ChooseOption(-2, 9, EventNine());
     }
     public void OptionCButton()
     {
-        eventPos = 10;
-        StartCoroutine(EventTen());
-        textBox.SetActive(true);
+        ChooseOption(0, 10, EventTen());
     }
 }

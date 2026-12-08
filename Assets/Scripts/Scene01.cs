@@ -18,12 +18,14 @@ public class Scene01 : MonoBehaviour
     [SerializeField] GameObject charName;
     [SerializeField] GameObject raka;
     [SerializeField] GameObject wahyu;
+    private bool hasChosen;
 
     void Update()
     {
         textLength = TextCreator.charCount;
     }
     void Start(){
+        if (textBox == null || mainTextObject == null) return;
         textBox.SetActive(false);
         nextButton.SetActive(false);
         acceptButton.SetActive(false);
@@ -192,6 +194,11 @@ public class Scene01 : MonoBehaviour
 
     public void AcceptButton()
     {
+        if (hasChosen) return;
+        hasChosen = true;
+        acceptButton.SetActive(false);
+        rejectButton.SetActive(false);
+        GameProgressManager.Instance.AddKarma(-1);
         eventPos = 3;
         StartCoroutine(EventThree());
         textBox.SetActive(true);
@@ -199,6 +206,11 @@ public class Scene01 : MonoBehaviour
 
     public void RejectButton()
     {
+        if (hasChosen) return;
+        hasChosen = true;
+        acceptButton.SetActive(false);
+        rejectButton.SetActive(false);
+        GameProgressManager.Instance.AddKarma(1);
         eventPos = 5;
         StartCoroutine(EventFive());
         textBox.SetActive(true);

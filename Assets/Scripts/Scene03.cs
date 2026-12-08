@@ -19,6 +19,7 @@ public class Scene03 : MonoBehaviour
     [SerializeField] GameObject charName;
     [SerializeField] GameObject raka;
     [SerializeField] GameObject wahyu;
+    private bool hasChosen;
 
     void Update()
     {
@@ -190,7 +191,7 @@ public class Scene03 : MonoBehaviour
         mainTextObject.SetActive(true);
         ShowSpeaker("Raka");
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
-        textToSpeak = "/Hanya diam dan tidak berkata apa-apa.";
+        textToSpeak = "(Menunduk diam sambil menatap catatan laporannya tanpa memberi usulan.)";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
         currentTextLength = textToSpeak.Length;
         TextCreator.runTextPrint = true;
@@ -199,7 +200,7 @@ public class Scene03 : MonoBehaviour
         yield return new WaitUntil(() => textLength == currentTextLength);
         yield return new WaitForSeconds(0.05f);
         nextButton.SetActive(true);
-        eventPos = 6;  
+        eventPos = 8;  
     }
 
     IEnumerator EventEight()
@@ -220,7 +221,7 @@ public class Scene03 : MonoBehaviour
         yield return new WaitUntil(() => textLength == currentTextLength);
         yield return new WaitForSeconds(0.05f);
         nextButton.SetActive(true);
-        eventPos = 6;  
+        eventPos = -1;  
     }
 
     public void NextButton()
@@ -251,23 +252,30 @@ public class Scene03 : MonoBehaviour
         }
     }
 
+    private void ChooseOption(int karmaDelta, int nextEventPos, IEnumerator routine)
+    {
+        if (hasChosen) return;
+        hasChosen = true;
+        optionAButton.SetActive(false);
+        optionBButton.SetActive(false);
+        optionCButton.SetActive(false);
+        GameProgressManager.Instance.AddKarma(karmaDelta);
+        eventPos = nextEventPos;
+        StartCoroutine(routine);
+        textBox.SetActive(true);
+    }
+
     public void OptionAButton()
     {
-        eventPos = 3;
-        StartCoroutine(EventThree());
-        textBox.SetActive(true);
+        ChooseOption(1, 3, EventThree());
     }
 
     public void OptionBButton()
     {
-        eventPos = 5;
-        StartCoroutine(EventFive());
-        textBox.SetActive(true);
+        ChooseOption(-2, 5, EventFive());
     }
     public void OptionCButton()
     {
-        eventPos = 7;
-        StartCoroutine(EventSeven());
-        textBox.SetActive(true);
+        ChooseOption(0, 7, EventSeven());
     }
 }

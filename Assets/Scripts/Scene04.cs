@@ -17,6 +17,7 @@ public class Scene04 : MonoBehaviour
     [SerializeField] int eventPos = 0;
     [SerializeField] GameObject charName;
     [SerializeField] GameObject raka;
+    private bool hasChosen;
 
     void Update()
     {
@@ -239,17 +240,26 @@ public class Scene04 : MonoBehaviour
         }
     }
 
+    private void ChooseOption(int karmaDelta, bool hasEvidence, int nextEventPos, IEnumerator routine)
+    {
+        if (hasChosen) return;
+        hasChosen = true;
+        optionAButton.SetActive(false);
+        optionBButton.SetActive(false);
+        GameProgressManager.Instance.AddKarma(karmaDelta);
+        GameProgressManager.Instance.SetPhotoEvidence(hasEvidence);
+        eventPos = nextEventPos;
+        StartCoroutine(routine);
+        textBox.SetActive(true);
+    }
+
     public void OptionAButton()
     {
-        eventPos = 6;
-        StartCoroutine(EventSix());
-        textBox.SetActive(true);
+        ChooseOption(-2, false, 6, EventSix());
     }
 
     public void OptionBButton()
     {
-        eventPos = 7;
-        StartCoroutine(EventSeven());
-        textBox.SetActive(true);
+        ChooseOption(2, true, 7, EventSeven());
     }
 }

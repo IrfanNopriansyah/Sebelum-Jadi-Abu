@@ -72,11 +72,22 @@ public class GameProgressManager : MonoBehaviour
     public void AddKarma(int delta)
     {
         KarmaScore += delta;
+        Debug.Log($"[Karma] Delta={delta:+0;-0;0}, Total={KarmaScore}");
     }
 
     public void SetPhotoEvidence(bool hasEvidence)
     {
         HasPhotoEvidence = hasEvidence;
+        Debug.Log($"[Evidence] HasPhotoEvidence={HasPhotoEvidence}");
+    }
+
+    /// <summary>
+    /// Mengembalikan true jika cerita masuk Cabang 1: Jalur Pelaporan & Hati Nurani
+    /// (KarmaScore >= 1 atau pemain memfoto bukti). Jika false, masuk Cabang 2: Jalur Pembakaran & Kepatuhan.
+    /// </summary>
+    public bool ShouldEnterReportingBranch()
+    {
+        return KarmaScore >= 1 || HasPhotoEvidence;
     }
 
     public void ResetAllProgress()
