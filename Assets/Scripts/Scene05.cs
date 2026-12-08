@@ -77,6 +77,7 @@ public class Scene05 : MonoBehaviour
     }
     IEnumerator EventOne()
     {
+        BgmManager.PlayTrack("BGM_Scene4", 1.2f);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
         ShowSpeaker("Narator");

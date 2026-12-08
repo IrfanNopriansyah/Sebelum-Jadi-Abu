@@ -103,6 +103,7 @@ public class Scene07 : MonoBehaviour
 
     IEnumerator EventThree()
     {
+        BgmManager.PlayTrack("BGM_Prolog_1A_11B", 1.5f);
         optionAButton.SetActive(false);
         optionBButton.SetActive(false);
         nextButton.SetActive(false);
