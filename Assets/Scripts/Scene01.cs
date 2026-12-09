@@ -40,7 +40,7 @@ public class Scene01 : MonoBehaviour
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
         wahyu.SetActive(true);
-        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Serious);
+        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Ambitious);
         yield return new WaitForSeconds(0.5f);
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";

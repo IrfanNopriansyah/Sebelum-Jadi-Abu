@@ -188,7 +188,7 @@ public class Scene05 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Angry);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Raka, saya dengar dari mandor lapangan kamu menahan pekerjaan tim di sana. Jangan bertindak bodoh. Ikuti instruksi perusahaan dan jangan menghambat proyek ekspansi ini!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -278,7 +278,7 @@ IEnumerator EventEleven()
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Angry);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Tidak ada waktu untuk negosiasi, Raka! Kerjakan sekarang atau posisi kamu digantikan orang lain!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

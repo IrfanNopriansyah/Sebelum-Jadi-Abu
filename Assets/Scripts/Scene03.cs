@@ -97,7 +97,7 @@ public class Scene03 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Smirk);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Hmm... karena pohonnya lebat, biaya alat berat akan membengkak kalau kita pakai cara konvensional. Menurut kalian, bagaimana cara paling efektif membuka lahan ini?";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -186,7 +186,7 @@ public class Scene03 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu", CharacterExpression.Smile);
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Smirk);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Pemikiran yang praktis dan efisien. Kadang kita memang harus berani mengambil jalan pintas demi keuntungan.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

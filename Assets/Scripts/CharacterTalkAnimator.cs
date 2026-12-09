@@ -15,7 +15,9 @@ public enum CharacterExpression
     Doubt,
     Ready,
     Smile,
-    Serious
+    Serious,
+    Ambitious,
+    Smirk
 }
 
 /// <summary>
@@ -40,6 +42,7 @@ public class CharacterTalkAnimator : MonoBehaviour
     private Image _image;
     private RectTransform _rectTransform;
     private Vector2 _baseAnchoredPos;
+    private Vector2 _activeAnchoredPos;
     private float _baseHeight;
     private bool _hasBaseLayout;
 
@@ -118,6 +121,7 @@ public class CharacterTalkAnimator : MonoBehaviour
         if (!_hasBaseLayout && _rectTransform != null)
         {
             _baseAnchoredPos = _rectTransform.anchoredPosition;
+            _activeAnchoredPos = _baseAnchoredPos;
             _baseHeight = _rectTransform.sizeDelta.y > 0f ? _rectTransform.sizeDelta.y : FallbackHeight;
             _hasBaseLayout = true;
         }
@@ -174,7 +178,7 @@ public class CharacterTalkAnimator : MonoBehaviour
             {
                 _bobTime += Time.deltaTime;
                 float yOffset = Mathf.Abs(Mathf.Sin(_bobTime * talkBobSpeed)) * talkBobAmplitude;
-                _rectTransform.anchoredPosition = _baseAnchoredPos + new Vector2(0f, yOffset);
+                _rectTransform.anchoredPosition = _activeAnchoredPos + new Vector2(0f, yOffset);
             }
         }
         else
@@ -190,7 +194,7 @@ public class CharacterTalkAnimator : MonoBehaviour
             {
                 _rectTransform.anchoredPosition = Vector2.Lerp(
                     _rectTransform.anchoredPosition,
-                    _baseAnchoredPos,
+                    _activeAnchoredPos,
                     Time.deltaTime * 18f);
             }
         }
@@ -209,7 +213,7 @@ public class CharacterTalkAnimator : MonoBehaviour
 
         if (_hasBaseLayout && _rectTransform != null)
         {
-            _rectTransform.anchoredPosition = _baseAnchoredPos;
+            _rectTransform.anchoredPosition = _activeAnchoredPos;
         }
     }
 
@@ -274,7 +278,15 @@ public class CharacterTalkAnimator : MonoBehaviour
         {
             float targetHeight = _baseHeight > 0f ? _baseHeight : FallbackHeight;
             float aspect = sprite.rect.width / sprite.rect.height;
-            _rectTransform.sizeDelta = new Vector2(targetHeight * aspect, targetHeight);
+            float targetWidth = targetHeight * aspect;
+            _rectTransform.sizeDelta = new Vector2(targetWidth, targetHeight);
+
+            float minCenterX = targetWidth * _rectTransform.pivot.x + 20f;
+            _activeAnchoredPos = new Vector2(Mathf.Max(_baseAnchoredPos.x, minCenterX), _baseAnchoredPos.y);
+            if (!TextCreator.isTyping)
+            {
+                _rectTransform.anchoredPosition = _activeAnchoredPos;
+            }
         }
     }
 }
