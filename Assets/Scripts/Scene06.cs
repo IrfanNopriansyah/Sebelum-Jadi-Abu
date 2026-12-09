@@ -42,9 +42,17 @@ public class Scene06 : MonoBehaviour
         }
     }
 
-    private void ShowSpeaker(string speaker)
+    private void ShowSpeaker(string speaker, CharacterExpression expression = CharacterExpression.Normal)
     {
-        if (raka != null) raka.SetActive(speaker == "Raka");
+        bool showRaka = speaker == "Raka";
+        if (raka != null)
+        {
+            raka.SetActive(showRaka);
+            if (showRaka)
+            {
+                CharacterTalkAnimator.SetExpression(raka, expression);
+            }
+        }
     }
 
     IEnumerator EventStarter(){
@@ -87,7 +95,7 @@ public class Scene06 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Ready);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Nomor pengaduan Dinas Kehutanan dan Polres sudah siap. Begitu laporan ini terkirim, mereka tidak akan sempat menyulut api.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -155,7 +163,7 @@ public class Scene06 : MonoBehaviour
         optionBButton.SetActive(false); 
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Angry);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Kalian tidak bisa terus membungkam kebenaran dengan ancaman! Laporan ini tetap aku kirim!";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -175,7 +183,7 @@ public class Scene06 : MonoBehaviour
         optionBButton.SetActive(false); 
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Sad);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Maafkan aku... Aku tidak sanggup mempertaruhkan nyawa ibu dan adik-adikku.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

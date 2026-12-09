@@ -40,6 +40,7 @@ public class Scene01 : MonoBehaviour
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
         wahyu.SetActive(true);
+        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Serious);
         yield return new WaitForSeconds(0.5f);
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
@@ -58,6 +59,7 @@ public class Scene01 : MonoBehaviour
     {
         nextButton.SetActive(false);
         wahyu.SetActive(true);
+        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Smile);
         yield return new WaitForSeconds(0.5f);
         mainTextObject.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
@@ -92,6 +94,7 @@ public class Scene01 : MonoBehaviour
         rejectButton.SetActive(false);
         nextButton.SetActive(false);
         raka.SetActive(true);
+        CharacterTalkAnimator.SetExpression(raka, CharacterExpression.Ready);
         yield return new WaitForSeconds(0.5f);
         mainTextObject.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
@@ -112,6 +115,7 @@ public class Scene01 : MonoBehaviour
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
         wahyu.SetActive(true);
+        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Smile);
         yield return new WaitForSeconds(0.5f);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Bagus. Loyalitas seperti ini yang perusahaan butuhkan.";
@@ -132,6 +136,7 @@ public class Scene01 : MonoBehaviour
         rejectButton.SetActive(false);
         nextButton.SetActive(false);
         raka.SetActive(true);
+        CharacterTalkAnimator.SetExpression(raka, CharacterExpression.Doubt);
         yield return new WaitForSeconds(0.5f);
         mainTextObject.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
@@ -151,6 +156,7 @@ public class Scene01 : MonoBehaviour
     {
         nextButton.SetActive(false);
         wahyu.SetActive(true);
+        CharacterTalkAnimator.SetExpression(wahyu, CharacterExpression.Serious);
         yield return new WaitForSeconds(0.5f);
         mainTextObject.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";

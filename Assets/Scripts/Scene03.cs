@@ -51,17 +51,35 @@ public class Scene03 : MonoBehaviour
         }
     }
 
-    private void ShowSpeaker(string speaker)
+    private void ShowSpeaker(string speaker, CharacterExpression expression = CharacterExpression.Normal)
     {
-        if (raka != null) raka.SetActive(speaker == "Raka");
-        if (wahyu != null) wahyu.SetActive(speaker == "Pak Wahyu");
+        bool showRaka = speaker == "Raka";
+        bool showWahyu = speaker == "Pak Wahyu";
+
+        if (raka != null)
+        {
+            raka.SetActive(showRaka);
+            if (showRaka)
+            {
+                CharacterTalkAnimator.SetExpression(raka, expression);
+            }
+        }
+
+        if (wahyu != null)
+        {
+            wahyu.SetActive(showWahyu);
+            if (showWahyu)
+            {
+                CharacterTalkAnimator.SetExpression(wahyu, expression);
+            }
+        }
     }
 
     IEnumerator EventStarter(){
         fadeIn.SetActive(true);
         yield return new WaitForSeconds(2);
         fadeIn.SetActive(false);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Normal);
         textBox.SetActive(true);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Berdasarkan hasil inspeksi lapangan, kawasan sektor timur memiliki kerapatan pohon yang sangat tinggi dan berbatasan langsung dengan ekosistem alami, Pak.";
@@ -79,7 +97,7 @@ public class Scene03 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu");
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Hmm... karena pohonnya lebat, biaya alat berat akan membengkak kalau kita pakai cara konvensional. Menurut kalian, bagaimana cara paling efektif membuka lahan ini?";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -111,7 +129,7 @@ public class Scene03 : MonoBehaviour
         optionCButton.SetActive(false);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Normal);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Sebaiknya kita tetap mengikuti prosedur tebang pilih berizin dan analisis dampak lingkungan, Pak, meskipun butuh waktu lebih lama.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -129,7 +147,7 @@ public class Scene03 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu");
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Terlalu lambat dan mahal, Raka. Investor tidak mau menunggu terlalu lama.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -150,7 +168,7 @@ public class Scene03 : MonoBehaviour
         optionCButton.SetActive(false);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Doubt);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Kalau ingin menekan anggaran secara drastis dan cepat bersih, pembakaran terkendali bisa memangkas biaya operasional, Pak.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -168,7 +186,7 @@ public class Scene03 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu");
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Smile);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Pemikiran yang praktis dan efisien. Kadang kita memang harus berani mengambil jalan pintas demi keuntungan.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -189,7 +207,7 @@ public class Scene03 : MonoBehaviour
         optionCButton.SetActive(false);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Sad);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "(Menunduk diam sambil menatap catatan laporannya tanpa memberi usulan.)";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
@@ -210,7 +228,7 @@ public class Scene03 : MonoBehaviour
         optionCButton.SetActive(false);
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Pak Wahyu");
+        ShowSpeaker("Pak Wahyu", CharacterExpression.Serious);
         charName.GetComponent<TMPro.TMP_Text>().text = "Pak Wahyu";
         textToSpeak = "Baik, kalau tidak ada masukan tegas, manajemen yang akan memikirkan keputusan paling efisien. Rapat selesai.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;

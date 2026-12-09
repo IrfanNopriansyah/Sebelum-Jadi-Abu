@@ -45,10 +45,28 @@ public class Scene02 : MonoBehaviour
         }
     }
 
-    private void ShowSpeaker(string speaker)
+    private void ShowSpeaker(string speaker, CharacterExpression expression = CharacterExpression.Normal)
     {
-        if (raka != null) raka.SetActive(speaker == "Raka");
-        if (wahyu != null) wahyu.SetActive(speaker == "Pak Wahyu");
+        bool showRaka = speaker == "Raka";
+        bool showWahyu = speaker == "Pak Wahyu";
+
+        if (raka != null)
+        {
+            raka.SetActive(showRaka);
+            if (showRaka)
+            {
+                CharacterTalkAnimator.SetExpression(raka, expression);
+            }
+        }
+
+        if (wahyu != null)
+        {
+            wahyu.SetActive(showWahyu);
+            if (showWahyu)
+            {
+                CharacterTalkAnimator.SetExpression(wahyu, expression);
+            }
+        }
     }
 
     IEnumerator EventStarter(){
@@ -73,7 +91,7 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Doubt);
         yield return new WaitForSeconds(0.5f);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Hutan ini masih sangat lebat dan segar. Udara di sini jauh berbeda dengan kota. Rasanya sayang sekali kalau semua pohon besar ini harus rata dengan tanah...";
@@ -92,7 +110,7 @@ public class Scene02 : MonoBehaviour
     {
         nextButton.SetActive(false);
         mainTextObject.SetActive(true);
-        ShowSpeaker("Raka");
+        ShowSpeaker("Raka", CharacterExpression.Ready);
         charName.GetComponent<TMPro.TMP_Text>().text = "Raka";
         textToSpeak = "Baiklah, saatnya memulai inspeksi.";
         mainTextObject.GetComponent<TMPro.TMP_Text>().text = textToSpeak;
